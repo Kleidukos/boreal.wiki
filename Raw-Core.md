@@ -3,21 +3,29 @@
 The Raw Core IR shows a fairly close representation of the parsed Syntax, without any kind of shape that is appropriate for internal transformations.
 
 ```haskell
--- In boreal
-module Stdlib.Prelude where
+-- Boreal
+module Mod where
 
-type Bool = True | False
+main = 42 + 1 + 1 - 1
+
 ```
 
 ```haskell
 -- Internal representation in Raw Core
-Module
-    { moduleName = "Stdlib.Prelude"
+    { moduleName = "Mod"
     , topLevelDeclarations =
-        [ TypeDeclaration "Bool"
-            [ "True"
-            , "False"
-            ]
+        [ Fun "main" []
+            ( Call "+"
+                [ Call "+"
+                    [ Literal 42
+                    , Literal 1
+                    ]
+                , Call "-"
+                    [ Literal 1
+                    , Literal 1
+                    ]
+                ]
+            )
         ]
     }
 ```
